@@ -274,9 +274,7 @@
           </li>
           <li>
             <strong>Spatial Failure Atlas</strong> (a tiny-paper category, up to 2 pages, new work only).
-            Reproducible spatial failures of current models. Each entry includes at least 20 examples, the models tested, a validity check (such as a text-only baseline),
-            and the translation between spatial representations that failed, for example a spatial description resolved in the wrong frame of reference (linguistic to geometric)
-            or a correct 3D estimate described wrongly (geometric to linguistic). Entries need no model training, and entries in languages other than English are especially welcome.
+            Reproducible spatial failures of current models. See <a href="#failure-atlas">the Spatial Failure Atlas</a> below for what an entry needs.
           </li>
           <li>
             <strong>Bridge Papers</strong> (an optional designation in any of the three tracks; that track's page limit applies).
@@ -289,6 +287,34 @@
           <li><strong>Submission Template:</strong> <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">Official ICLR 2027 LaTeX style files (.zip)</a></li>
           <li><strong>Archival Option:</strong> Authors choose archival or non-archival at submission. All accepted papers are public on OpenReview; only archival papers are included in the workshop proceedings.</li>
           <li><strong>AI Usage:</strong> We follow ICLR 2027's policy on large language models. Authors may use AI tools for writing and research if they disclose it, and they remain responsible for the content. Purely AI-generated papers are not accepted in any track.</li>
+        </ul>
+
+        <h3 id="failure-atlas">Spatial Failure Atlas</h3>
+        <p>
+          Current models still fail at space in ways that are easy to show and hard to explain: a "left of" resolved from the wrong point of view, a map that contradicts itself,
+          a correct 3D estimate described wrongly in words. The Spatial Failure Atlas collects these failures, carefully documented, so the community can see
+          where translation between spatial representations breaks and which of the workshop's four questions each failure bears on.
+          It is a tiny-paper category: entries are short, need no model training, and can be built with API or open-model access alone.
+        </p>
+        <p><strong>Each entry documents one failure and includes:</strong></p>
+        <ol>
+          <li><strong>The failure:</strong> a short description of the spatial phenomenon a current model gets wrong.</li>
+          <li><strong>At least 20 examples</strong> that reproduce it. Examples may go in the appendix, which does not count toward the page limit.</li>
+          <li><strong>The models tested.</strong></li>
+          <li><strong>A validity check</strong> showing the failure is really spatial, such as a text-only baseline.</li>
+          <li>
+            <strong>The translation that failed:</strong> which spatial representations are involved and where the conversion between them broke.
+            For example, a spatial description resolved in the wrong frame of reference (linguistic to geometric),
+            a model-drawn map that contradicts itself (latent to symbolic), or a correct 3D estimate described wrongly in words (geometric to linguistic).
+          </li>
+        </ol>
+        <ul>
+          <li><strong>Format:</strong> up to 2 pages in the ICLR 2027 template, excluding references and appendices. New work only.</li>
+          <li><strong>Especially welcome:</strong> entries in languages other than English.</li>
+          <li><strong>How to submit:</strong> on <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/SpaVLE">OpenReview</a>, choose "Spatial Failure Atlas" as the submission track. The deadline is the same as for all tracks: January 25, 2027 (AoE).</li>
+          <li><strong>Reviewing:</strong> double-blind, with at least two reviews per entry.</li>
+          <li><strong>At the workshop:</strong> accepted entries are presented as posters, and the two strongest give 5-minute lightning talks.</li>
+          <li><strong>After the workshop:</strong> accepted entries are published together on this website as the Spatial Failure Atlas, a shared agenda for the next edition.</li>
         </ul>
 
         <h3>Important Dates</h3>
