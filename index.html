@@ -41,6 +41,12 @@
     /* Animated overlay (pure SVG/SMIL, no JavaScript); hidden for visitors who prefer reduced motion. */
     @media (prefers-reduced-motion: reduce) { #hero .hero-anim { display: none; } }
     .header .cta-btn { white-space: nowrap; }
+    /* With the Contact link the menu is wider: tighten it on mid-size screens so the Submit button stays visible. */
+    @media (min-width: 1201px) and (max-width: 1439px) {
+      .navmenu>ul>li { padding-left: 8px; padding-right: 8px; }
+      .navmenu a, .navmenu a:focus { font-size: 14px; }
+      .header .cta-btn, .header .cta-btn:focus { margin-left: 14px; padding: 8px 20px; }
+    }
     #cfp .btn-submit { display: inline-block; margin-top: 14px; padding: 10px 28px; border-radius: 50px; background: var(--accent-color); color: #fff; font-weight: 500; transition: .3s; }
     #cfp .btn-submit:hover { background: color-mix(in srgb, var(--accent-color), transparent 15%); color: #fff; }
     /* People cards: circular portraits with the name and affiliation underneath. */
@@ -108,6 +114,7 @@
             </ul>
           </li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -715,7 +722,7 @@
         <h2>Sponsors and Awards</h2>
         <p>
           We welcome additional sponsors to support speaker and student travel and registration.
-          If you are interested in sponsoring, please reach out to any of the organizers.
+          If you are interested in sponsoring, please email us at <a href="mailto:spavle-workshop@googlegroups.com">spavle-workshop@googlegroups.com</a>.
         </p>
       </div><!-- End Section Title -->
 
@@ -793,6 +800,29 @@
       </div>
 
     </section><!-- /Faq Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Questions about submissions, reviewing, or sponsorship? Email the organizers.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-6">
+            <div class="info-item d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-envelope"></i>
+              <h3>Email Us</h3>
+              <p><a href="mailto:spavle-workshop@googlegroups.com">spavle-workshop@googlegroups.com</a></p>
+            </div>
+          </div><!-- End Info Item -->
+        </div>
+      </div>
+
+    </section><!-- /Contact Section -->
 
 
   </main>
