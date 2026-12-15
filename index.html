@@ -39,8 +39,12 @@
     #hero .about-info { padding-top: 30px; margin-top: 24px !important; }
     #hero.hero { min-height: auto; }  /* end the hero after its content, so tall windows get no empty gap */
     /* Animated overlay (pure SVG/SMIL, no JavaScript); hidden for visitors who prefer reduced motion. */
-    @media (prefers-reduced-motion: reduce) { #hero .hero-anim { display: none; } }
+    #hero .hero-art img.hero-word { display: none; }
+    @media (prefers-reduced-motion: reduce) { #hero .hero-anim { display: none; } #hero .hero-art img.hero-word { display: block; } }
     .header .cta-btn { white-space: nowrap; }
+    .sponsors .sponsor-logos-2027 .client-logo { padding: 40px 24px; }
+    .sponsors .sponsor-logos-2027 .client-logo img { padding: 0; max-width: 100%; height: 56px; width: auto; object-fit: contain; }
+    @media (max-width: 640px) { .sponsors .sponsor-logos-2027 .client-logo img { height: 34px; } }
     /* With the Contact link the menu is wider: tighten it on mid-size screens so the Submit button stays visible. */
     @media (min-width: 1201px) and (max-width: 1439px) {
       .navmenu>ul>li { padding-left: 8px; padding-right: 8px; }
@@ -135,9 +139,10 @@
       </div>
 
       <!-- Artwork sits below the title (not behind it); source: hero-art/make.mjs -->
-      <div class="hero-art" data-aos="fade-in" role="img" aria-label="One scene (a cup on a box, a shelf behind) seen by six fields: machine learning, computer vision, robotics, logic and knowledge representation, cognitive science, and NLP and linguistics, all connected at a shared center">
+      <div class="hero-art" data-aos="fade-in" role="img" aria-label="One scene (a cup on a box, a shelf behind) seen by six fields: machine learning, computer vision, robotics, logic and knowledge representation, cognitive science, and NLP and linguistics, all connected at a shared center labeled SPACE">
         <img src="assets/img/hero-2027.webp" alt="">
         <img src="assets/img/hero-2027-anim.svg" alt="" class="hero-anim">
+        <img src="assets/img/hero-2027-word.svg" alt="" class="hero-word">
       </div>
 
       <div class="about-info mt-auto position-relative">
@@ -285,7 +290,8 @@
         <ul>
           <li><strong>Submission Site:</strong> <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/SpaVLE">OpenReview: SpaVLE @ ICLR 2027</a></li>
           <li><strong>Submission Template:</strong> <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">Official ICLR 2027 LaTeX style files (.zip)</a></li>
-          <li><strong>Archival Option:</strong> Authors choose archival or non-archival at submission. All accepted papers are public on OpenReview; only archival papers are included in the workshop proceedings.</li>
+          <li><strong>Non-archival:</strong> The workshop has no proceedings. Accepted papers are public on OpenReview, and authors remain free to publish them at other venues.</li>
+          <li><strong>Prior Publication:</strong> Authors state at submission whether the work has been published before, and where. Previously published work may be presented as a poster, but spotlights and awards go to new or ongoing work, and the Tiny Paper track and the Spatial Failure Atlas accept new work only. Reviewers do not see this answer.</li>
           <li><strong>AI Usage:</strong> We follow ICLR 2027's policy on large language models. Authors may use AI tools for writing and research if they disclose it, and they remain responsible for the content. Purely AI-generated papers are not accepted in any track.</li>
         </ul>
 
@@ -754,7 +760,16 @@
 
       <div class="container" data-aos="fade-up">
 
-        <p>SpaVLE 2027 is sponsored by <a href="https://lambda.ai/">Lambda</a>.</p>
+        <p>SpaVLE 2027 is sponsored by <a href="https://lambda.ai/">Lambda</a> and <a href="https://www.alquistrobotics.com/">Alquist Robotics</a>.</p>
+
+        <div class="row g-0 clients-wrap mb-4 sponsor-logos-2027">
+          <div class="col-6 client-logo">
+            <a href="https://lambda.ai/"><img src="assets/img/clients/lambda-2027.png" class="img-fluid" alt="Lambda"></a>
+          </div>
+          <div class="col-6 client-logo">
+            <a href="https://www.alquistrobotics.com/"><img src="assets/img/clients/alquist-2027.png" class="img-fluid" alt="Alquist Robotics"></a>
+          </div>
+        </div>
 
         <h3>Awards</h3>
         <ul>
@@ -798,7 +813,7 @@
                 <h3>Can I submit a manuscript that is on arXiv or currently under review elsewhere?</h3>
                 <div class="faq-content">
                   <p>
-                    Yes, where that venue's policy permits. Authors choose archival or non-archival status at submission; non-archival papers are not included in the proceedings and remain free for later publication at archival venues.
+                    Yes, where that venue's policy permits. SpaVLE is non-archival: accepted papers are public on OpenReview but there are no proceedings, so the work remains free for later publication.
                     Note that some venues, such as CVPR and ICCV, treat peer-reviewed workshop papers longer than 4 pages (excluding references) as publications even if they do not appear in proceedings.
                     If you plan to submit later to such a venue, consider submitting an abridged version as a short paper.
                   </p>
