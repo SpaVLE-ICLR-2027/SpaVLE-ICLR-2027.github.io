@@ -65,6 +65,14 @@
     .speakers .member .social { padding-top: 6px; }
     .speakers .member .social a { color: color-mix(in srgb, var(--heading-color), transparent 45%); }
     .speakers .member .social a:hover { color: var(--accent-color); }
+    #failure-atlas, #awards { scroll-margin-top: 105px; }
+    #cfp h3 { margin-top: 1.25em; }
+    #cfp h3:first-child { margin-top: 0; }
+    #cfp li, #overview li { margin-bottom: .35rem; }
+    .atlas-guide { border: 1px solid #d9deea; border-radius: 8px; background: #f7f9ff; }
+    .atlas-guide summary { padding: .85rem 1rem; cursor: pointer; color: var(--heading-color); font-weight: 600; }
+    .atlas-guide summary::marker { color: var(--accent-color); }
+    .atlas-guide > div { padding: .25rem 1rem 0; }
   </style>
 
   <!-- =======================================================
@@ -185,36 +193,28 @@
 
         <h3>Background</h3>
         <p>
-          Spatial intelligence has become one of the clearest gaps between frontier models and human-level intelligence.
-          Frontier vision-language models still perform well below humans on a broad range of spatial tasks, and the gap widens when questions require composing spatial relations across perspectives.
-          Vision-language-action policies that succeed on a standard manipulation benchmark can fail completely when the same objects are moved to new positions,
-          and video world models often forget a scene they generated when the camera returns to it.
-          In each case, the model fails to keep one consistent account of space.
-        </p>
-        <p>
-          Machines represent space in at least four ways:
-          <strong>geometric</strong> (coordinates, depth, and pose),
-          <strong>latent</strong> (implicit structure learned in foundation and world models),
-          <strong>symbolic</strong> (relations, maps, scene graphs, and programs), and
-          <strong>linguistic</strong> (spatial descriptions in natural language).
-          Each has strengths the others lack. Geometry supplies precision, latent representations offer breadth learned from data,
-          symbolic representations let us compose and verify relations, and language lets us communicate with people and abstract away irrelevant detail.
+          <strong>Spatial cognition</strong> is fundamental to how humans navigate their surroundings, communicate about the world, and coordinate their actions with others.
+          Despite recent advances, AI models still fall short: a robot may fail once someone moves the objects on the table, and a video model may change a room’s layout when the camera returns.
+          Even as they move in the environment, humans can keep track of their position and the spatial arrangement of the objects around them.
+          To do so, they distinguish changes in the environment from changes in their own viewpoint.
+          When interpreting spatial descriptions, they can also take another person’s perspective.
+          These abilities depend on how humans represent the spatial relationships between objects and the layout of their environment.
+          Developing spatially intelligent systems requires addressing three fundamental challenges: how to represent space, how to reason over these representations, and how to evaluate both.
         </p>
 
         <h3>Scope and Goal</h3>
         <p>
-          SpaVLE focuses on the <strong>connections between these representations</strong>.
-          Logic-based spatial reasoning offers formalisms for checking whether spatial relations are consistent,
-          cognitive science shows how people structure spatial knowledge,
-          and linguistics shows that the meaning of spatial words can depend on what objects are used for as well as where they are.
-          SpaVLE brings these fields together with the researchers developing foundation and world models, so that they can learn from one another's findings and solutions.
-          The workshop asks four questions:
+          SpaVLE brings together researchers across disciplines to discuss how people and machines represent space and use that knowledge to guide their actions.
+          We will explore how models learn spatial relationships from multimodal data and how to evaluate whether they can apply what they learn in unfamiliar settings.
+          Much of this work involves translating between <strong>geometric, latent, symbolic, and linguistic representations of space</strong>.
+          The workshop gives researchers in vision, language, and robotics an opportunity to explore these connections with colleagues in cognitive science, linguistics, and knowledge representation.
         </p>
+        <p>We hope the workshop will help answer four questions:</p>
         <ol>
-          <li><strong>Which spatial representations should models use, and when?</strong> Is any one representation enough, and how should different sources be combined?</li>
-          <li><strong>Do models represent space consistently?</strong> How can symbolic, geometric, latent, and linguistic representations keep one another consistent, and what evidence shows that their agreement reflects the scene?</li>
-          <li><strong>Do models represent space as people do, and should they?</strong> Which parts of human spatial knowledge should models share, and which should they leave behind?</li>
-          <li><strong>How should agents act on representations of space?</strong> How can planning over spatial representations help agents adapt, and how should what agents do feed back into what they know?</li>
+          <li>Which spatial representations should models use, and when?</li>
+          <li>Do models represent space consistently?</li>
+          <li>Do models represent space as people do, and should they?</li>
+          <li>How should agents act on representations of space?</li>
         </ol>
 
       </div>
@@ -236,92 +236,56 @@
       <div class="container">
 
         <h3>Topics of Interest</h3>
-        <p>
-          We welcome work addressing the four questions above and related topics, including but not limited to:
-        </p>
-
         <ul>
-          <li>
-            <strong>Foundations of Spatial Representation and Formalization.</strong>
-            Models and formalisms for spatial representation, including neuro-symbolic approaches, logical formalisms of space, cognitive maps, scene graphs, and spatial programs for objects, relations, and dynamics in 2D and 3D environments, as well as human spatial cognition, cognitively inspired spatial representations, and the semantics of spatial language across languages.
-          </li>
-          <li>
-            <strong>Multimodal Spatial Grounding.</strong>
-            Learning and aligning spatial concepts across language, vision (2D / 3D), and action, including spatial representation learning, novel view synthesis, camera pose estimation, 3D question answering, and spatially informed planning.
-          </li>
-          <li>
-            <strong>Spatial Reasoning in Foundation Models.</strong>
-            Examining how large (vision-)language(-action) models, reconstruction models, and video and 3D world models understand space, identifying limitations, and exploring spatial priors and structural biases for generalization and robustness.
-          </li>
-          <li>
-            <strong>Evaluation and Benchmarking Spatial Intelligence.</strong>
-            Datasets, tasks, and metrics for spatial reasoning, consistency across representations, generative fidelity, grounded communication, and embodied or interactive skill learning.
-          </li>
-          <li>
-            <strong>Applications in NLP, Vision, Robotics, and Generative AI.</strong>
-            Instruction following, navigation, manipulation, situated dialogue, scene understanding, assistive spatial interaction, and spatially grounded generation, including image / video synthesis, layout prediction, and simulation.
-          </li>
+          <li><strong>Spatial representation and cognition.</strong> Formal and logical models of space, cognitive maps, scene graphs, spatial programs, neuro-symbolic reasoning, human spatial cognition, and how people describe space across languages.</li>
+          <li><strong>Multimodal grounding.</strong> Linking language, 2D and 3D vision, and action through novel view synthesis, pose estimation, 3D question answering, and planning.</li>
+          <li><strong>Foundation models.</strong> Spatial reasoning, generalization, and robustness in vision-language models, vision-language-action models, 3D reconstruction, and world models.</li>
+          <li><strong>Evaluation.</strong> Datasets, benchmarks, and metrics for spatial reasoning, consistency across representations, generative fidelity, grounded communication, and embodied skills.</li>
+          <li><strong>Applications.</strong> Instruction following, navigation, manipulation, situated dialogue, assistive technologies, scene understanding, image and video generation, layout prediction, and simulation.</li>
         </ul>
 
         <h3>Submission Tracks</h3>
         <p>
-          Submissions use the official <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">ICLR 2027 LaTeX style files</a> and are reviewed double-blind on OpenReview.
+          SpaVLE is <strong>non-archival</strong>. Accepted papers are public on OpenReview, but we publish no proceedings.
+          Submit an anonymized paper using the <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">ICLR 2027 LaTeX template</a> for double-blind review.
+          Select all workshop questions your paper addresses, or choose “None of these directly” on OpenReview.
           Page limits exclude references and appendices.
-          Each submission indicates which of the four questions it addresses.
         </p>
         <ul>
-          <li><strong>Regular Papers</strong> (up to 9 pages, the same limit as the ICLR 2027 main conference).</li>
-          <li><strong>Short Papers</strong> (up to 4 pages). Position papers that argue for an answer to one of the four questions belong in this track.</li>
-          <li>
-            <strong>Tiny Papers</strong> (up to 2 pages, new work only).
-            Late-breaking work that is less than a full paper, such as an unpublished simple idea with its evaluation, a modest self-contained theoretical result,
-            a follow-up experiment or re-analysis of a published paper, or a fresh perspective on an existing publication. Negative results are welcome.
-          </li>
-          <li>
-            <strong>Spatial Failure Atlas</strong> (a tiny-paper category, up to 2 pages, new work only).
-            Reproducible spatial failures of current models. See <a href="#failure-atlas">the Spatial Failure Atlas</a> below for what an entry needs.
-          </li>
-          <li>
-            <strong>Bridge Papers</strong> (an optional designation in any of the three tracks; that track's page limit applies).
-            Work that connects two spatial representations or research communities, for example a logical formalism used to check a vision-language model's answers,
-            or a cognitive-science finding turned into a benchmark.
-          </li>
+          <li><strong>Regular papers</strong> &mdash; up to 9 pages.</li>
+          <li><strong>Short papers</strong> &mdash; up to 4 pages. Submit position papers here.</li>
+          <li><strong>Tiny papers</strong> &mdash; up to 2 pages of new work. Late-breaking findings and negative results are welcome.</li>
+          <li><a href="#failure-atlas"><strong>Spatial Failure Atlas</strong></a> &mdash; up to 2 pages of new work documenting a reproducible spatial failure.</li>
         </ul>
-        <ul>
-          <li><strong>Submission Site:</strong> <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/SpaVLE">OpenReview: SpaVLE @ ICLR 2027</a></li>
-          <li><strong>Submission Template:</strong> <a href="https://github.com/ICLR/Master-Template/raw/master/iclr2027.zip">Official ICLR 2027 LaTeX style files (.zip)</a></li>
-          <li><strong>Non-archival:</strong> The workshop has no proceedings. Accepted papers are public on OpenReview, and authors remain free to publish them at other venues.</li>
-          <li><strong>Prior Publication:</strong> Authors state at submission whether the work has been published before, and where. Previously published work may be presented as a poster, but new or ongoing work gets priority for spotlights and awards, and the Tiny Paper track and the Spatial Failure Atlas accept new work only. <strong>This answer is not shown to reviewers</strong>; only the program chairs see it, and it does not affect the review.</li>
-          <li><strong>AI Usage:</strong> We follow ICLR 2027's policy on large language models. Authors may use AI tools for writing and research if they disclose it, and they remain responsible for the content. Purely AI-generated papers are not accepted in any track.</li>
-        </ul>
+        <p>
+          You may designate a paper in any track as a <strong>Bridge Paper</strong> if it connects two representations of space or two research communities.
+          For example, a paper might use findings from cognitive science to design a benchmark for vision-language models.
+          Bridge Papers are eligible for the <a href="#awards">Bridge Award</a>.
+          See the <a href="#faq">FAQ for publication and AI policies</a>.
+        </p>
 
         <h3 id="failure-atlas">Spatial Failure Atlas</h3>
         <p>
-          Current models still fail at space in ways that are easy to show and hard to explain: a "left of" resolved from the wrong point of view, a map that contradicts itself,
-          a correct 3D estimate described wrongly in words. The Spatial Failure Atlas collects these failures, carefully documented, so the community can see
-          where translation between spatial representations breaks and which of the workshop's four questions each failure bears on.
-          It is a tiny-paper category: entries are short, need no model training, and can be built with API or open-model access alone.
+          Does a model confuse your left with its own, change a room’s layout in a generated video, or misjudge depth in a 3D scene?
+          Document one spatial failure with <strong>at least 10 examples</strong>. Name the models you tested and explain where they go wrong when translating between representations.
+          Include a check, such as a text-only baseline, to show that the failure is spatial.
+          You can use an open model or an API without training a model.
+          We especially welcome entries in languages other than English.
         </p>
-        <p><strong>Each entry documents one failure and includes:</strong></p>
-        <ol>
-          <li><strong>The failure:</strong> a short description of the spatial phenomenon a current model gets wrong.</li>
-          <li><strong>At least 10 examples</strong> that reproduce it. Examples may go in the appendix, which does not count toward the page limit.</li>
-          <li><strong>The models tested.</strong></li>
-          <li><strong>A validity check</strong> showing the failure is really spatial, such as a text-only baseline.</li>
-          <li>
-            <strong>The translation that failed:</strong> which spatial representations are involved and where the conversion between them broke.
-            For example, a spatial description resolved in the wrong frame of reference (linguistic to geometric),
-            a model-drawn map that contradicts itself (latent to symbolic), or a correct 3D estimate described wrongly in words (geometric to linguistic).
-          </li>
-        </ol>
-        <ul>
-          <li><strong>Format:</strong> up to 2 pages in the ICLR 2027 template, excluding references and appendices. New work only.</li>
-          <li><strong>Especially welcome:</strong> entries in languages other than English.</li>
-          <li><strong>How to submit:</strong> on <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/SpaVLE">OpenReview</a>, choose "Spatial Failure Atlas" as the submission track. The deadline is the same as for all tracks: January 25, 2027 (AoE).</li>
-          <li><strong>Reviewing:</strong> double-blind, with at least two reviews per entry.</li>
-          <li><strong>At the workshop:</strong> accepted entries are presented as posters, and strong candidates will get lightning talks.</li>
-          <li><strong>After the workshop:</strong> accepted entries are published together on this website as the Spatial Failure Atlas, a shared agenda for the next edition.</li>
-        </ul>
+        <details class="atlas-guide">
+          <summary>Entry requirements and review process</summary>
+          <div>
+            <ol>
+              <li>Describe one reproducible spatial failure in a current model.</li>
+              <li>Provide at least 10 examples that reproduce it. Examples may go in the appendix.</li>
+              <li>Identify the models you tested.</li>
+              <li>Show that the error is spatial, for example by comparing results against a text-only baseline.</li>
+              <li>Identify the representations involved and explain where the model goes wrong when translating between them. For example, a model might estimate an object’s 3D position correctly but describe it inaccurately in words.</li>
+            </ol>
+            <p>Choose “Spatial Failure Atlas” on <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop/SpaVLE">OpenReview</a> by January 25, 2027 (AoE). Submit new work only, using the ICLR 2027 template. The two-page limit excludes references and appendices.</p>
+            <p>Each entry receives at least two double-blind reviews. Authors of accepted entries present posters, and selected authors also give lightning talks. We will publish all accepted entries together on this site after the workshop.</p>
+          </div>
+        </details>
 
         <h3>Important Dates</h3>
         <p>All deadlines are Anywhere on Earth (AoE).</p>
@@ -771,7 +735,7 @@
           </div>
         </div>
 
-        <h3>Awards</h3>
+        <h3 id="awards">Awards</h3>
         <ul>
           <li><strong>Best Paper and Runner-Up Awards</strong></li>
           <li><strong>Bridge Award:</strong> for the best paper, in any track, that connects two spatial representations or research communities.</li>
@@ -801,10 +765,9 @@
                 <h3>Can I submit a paper that has already been published at a conference or journal?</h3>
                 <div class="faq-content">
                   <p>
-                    The workshop is not intended primarily for work already published at machine learning conferences.
-                    Such papers may be presented as posters, but new or ongoing work gets priority for spotlights and awards, and the tiny-paper track and the Spatial Failure Atlas accept new work only.
-                    The submission form asks whether the work has been published before and where; this answer is shown only to the program chairs, never to reviewers.
-                    We especially welcome recent work from cognitive science, linguistics, and knowledge representation venues.
+                    Yes. We welcome previously published work in the regular and short tracks, especially recent work in cognitive science, linguistics, and knowledge representation.
+                    Please indicate whether and where your work has been published. Only the authors and program chairs can see this information. It does not affect review.
+                    Previously published work is eligible for posters. New or ongoing work gets priority for spotlights and awards. Tiny papers and Atlas entries must present new work.
                   </p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
@@ -904,6 +867,17 @@
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <script>
+    function showAtlasGuidelines() {
+      if (location.hash === '#failure-atlas') document.querySelector('.atlas-guide').open = true;
+    }
+    showAtlasGuidelines();
+    window.addEventListener('hashchange', showAtlasGuidelines);
+    document.querySelector('a[href="#failure-atlas"]').addEventListener('click', function () {
+      document.querySelector('.atlas-guide').open = true;
+    });
+  </script>
 
   <!-- Main JS File -->
   <script src="assets/js/main-2027.js"></script>
